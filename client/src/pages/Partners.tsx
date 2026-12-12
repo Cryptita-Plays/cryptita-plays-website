@@ -1,8 +1,6 @@
-import { brandBanner } from "../lib/responsive-images";
 import { ArrowRight, MapPin } from "lucide-react";
-import { Link } from "react-router";
 import { SiteFooter } from "../components/SiteFooter";
-import { useScrolledHeader } from "../hooks/useScrolledHeader";
+import { SiteHeader } from "../components/SiteHeader";
 import { communityPartners, educationalPartners, universityPartners, placesReached } from "../data/partners";
 
 const partnerGroups = [
@@ -11,13 +9,8 @@ const partnerGroups = [
   { id: "university-partners", title: "University / Student Organization Partners", partners: [...universityPartners, ...communityPartners.filter((partner) => partner.name === "UPHSL GDC")] },
 ];
 
-function Header() {
-  const isScrolled = useScrolledHeader();
-  return <header className={`site-header site-header-solid ${isScrolled ? "is-scrolled" : ""}`}><div className="container nav-inner"><Link to="/" className="brand-lockup" aria-label="Cryptita Plays home"><img {...brandBanner} alt="Cryptita Plays" className="brand-logo" /></Link><nav className="desktop-nav" aria-label="Main navigation"><Link to="/initiatives">Initiatives</Link><Link to="/partners" aria-current="page">Partners</Link><Link to="/stories">Field Notes &amp; Events</Link><Link to="/contact" className="nav-donate">Contact us <ArrowRight /></Link></nav></div></header>;
-}
-
 export default function Partners() {
-  return <div className="site-shell"><Header /><main>
+  return <div className="site-shell"><SiteHeader /><main>
     <section className="partner-directory section-padding" id="partner-directory" aria-label="Partner directory">
       <h1 className="sr-only">Our partners</h1>
       {partnerGroups.map((group) => (

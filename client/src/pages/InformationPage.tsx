@@ -1,10 +1,7 @@
-import { brandBanner } from "../lib/responsive-images";
-import { useState } from "react";
 import { faqItems } from "../lib/faq";
-import { Link } from "react-router";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SiteFooter } from "../components/SiteFooter";
-import { useScrolledHeader } from "../hooks/useScrolledHeader";
+import { SiteHeader } from "../components/SiteHeader";
 
 type InformationPageKey = "faq" | "who-we-are" | "engage" | "terms" | "privacy" | "cookies";
 
@@ -64,26 +61,10 @@ const pageContent: Record<Exclude<InformationPageKey, "faq">, { title: string; i
   },
 };
 
-function InformationHeader() {
-  const [open, setOpen] = useState(false);
-  const isScrolled = useScrolledHeader();
-  return (
-    <header className={`site-header site-header-solid info-header ${isScrolled ? "is-scrolled" : ""}`}>
-      <div className="container nav-inner">
-        <Link to="/" className="brand-lockup" aria-label="Cryptita Plays home"><img {...brandBanner} alt="Cryptita Plays" className="brand-logo" /></Link>
-        <nav className={`desktop-nav info-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
-          <Link to="/">Home</Link><Link to="/who-we-are">Who we are</Link><Link to="/engage">Engage with us</Link><Link to="/faq">FAQ</Link><Link to="/contact" className="nav-donate">Contact us <ArrowRight /></Link>
-        </nav>
-        <button className="menu-trigger info-menu-trigger" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X /> : <Menu />}</button>
-      </div>
-    </header>
-  );
-}
-
 export function InformationPage({ page }: { page: InformationPageKey }) {
   return (
     <div className="site-shell information-page">
-      <InformationHeader />
+      <SiteHeader />
       <main>
         <section className="info-hero">
           <div className="container info-hero-inner">

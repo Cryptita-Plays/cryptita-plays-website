@@ -1,11 +1,9 @@
-import { brandBanner } from "../lib/responsive-images";
-import { useState } from "react";
 import { faqItems } from "../lib/faq";
 import "./Contact.css"; // Page-specific presentation.
 import { Link } from "react-router";
-import { ArrowDown, ArrowRight, AtSign, BookOpen, ChevronDown, Facebook, HeartHandshake, Users, Instagram, Linkedin, Menu, MessageCircle, Phone, Send, X } from "lucide-react";
+import { ArrowDown, ArrowRight, AtSign, BookOpen, ChevronDown, Facebook, HeartHandshake, Users, Instagram, Linkedin, MessageCircle, Phone, Send } from "lucide-react";
 import { SiteFooter } from "../components/SiteFooter";
-import { useScrolledHeader } from "../hooks/useScrolledHeader";
+import { SiteHeader } from "../components/SiteHeader";
 
 const channels = [
   { label: "Facebook", href: "https://www.facebook.com/cryptitaplays", icon: Facebook },
@@ -14,23 +12,6 @@ const channels = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/cryptitaplays/", icon: Linkedin },
   { label: "Telegram", href: "https://t.me/cryptitaplays", icon: Send },
 ];
-
-function ContactHeader() {
-  const [open, setOpen] = useState(false);
-  const isScrolled = useScrolledHeader();
-  return (
-    <header className={`site-header site-header-solid ${isScrolled ? "is-scrolled" : ""}`}>
-      <div className="container nav-inner">
-        <Link to="/" className="brand-lockup" aria-label="Cryptita Plays home"><img {...brandBanner} alt="Cryptita Plays" className="brand-logo" /></Link>
-        <nav className={`desktop-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
-          <Link to="/initiatives">Initiatives</Link><Link to="/who-we-are">Who we are</Link><Link to="/engage">Engage with us</Link>
-          <Link to="/contact" aria-current="page" className="nav-donate">Contact us <ArrowRight /></Link>
-        </nav>
-        <button className="menu-trigger" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X /> : <Menu />}</button>
-      </div>
-    </header>
-  );
-}
 
 const inquiryTopics = [
   { title: "Support a program", description: "Talk about donations for mini-libraries, learning materials, or ACIS scholars.", hint: "Share the program you’d like to support.", subject: "Program support inquiry", icon: HeartHandshake },
@@ -41,7 +22,7 @@ const inquiryTopics = [
 export default function Contact() {
   return (
     <div className="site-shell contact-page contact-refresh">
-      <ContactHeader />
+      <SiteHeader />
       <main>
         <section className="connect-hero" aria-labelledby="connect-title">
           <div className="container connect-hero-grid">

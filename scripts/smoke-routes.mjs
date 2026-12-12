@@ -14,6 +14,7 @@ async function readRoute(path) {
 }
 
 const title = (html) => html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? "";
+const navCurrentPaths = new Set(["/", "/contact", "/who-we-are", "/initiatives", "/partners", "/stories"]);
 const publicPaths = ["/", "/contact", "/faq", "/who-we-are", "/engage", "/initiatives", "/partners", "/stories", "/terms", "/privacy", "/cookies"];
 const publicPages = await Promise.all(publicPaths.map(readRoute));
 const titles = new Set();
@@ -26,6 +27,24 @@ for (const [index, page] of publicPages.entries()) {
   assert.ok(title(page.html), `${path} should have a title`);
   assert.ok(!titles.has(title(page.html)), `${path} should have a distinct title`);
   titles.add(title(page.html));
+  assert.match(page.html, /class="[^"]*menu-trigger/, `${path} should render a mobile menu trigger`);
+  if (navCurrentPaths.has(path)) {
+    // Utility routes (/faq, /engage, /terms, /privacy, /cookies) have no primary-nav
+    // entry, so there is no link that can truthfully mark itself as the current page.
+    assert.match(page.html, /<a [^>]*aria-current="page"/, `${path} should mark the current page`);
+  }
+  for (const label of ["Home", "Who we are", "Initiatives", "Field notes &amp; events", "Partners"]) {
+    assert.ok(page.html.includes(`>${label}<`), `${path} should include nav label ${label}`);
+  }
+}
+
+const articlePaths = ["/initiatives/builder-programs"];
+const articlePages = await Promise.all(articlePaths.map(readRoute));
+for (const [index, page] of articlePages.entries()) {
+  const path = articlePaths[index];
+  assert.equal(page.status, 200, `${path} should return HTTP 200`);
+  assert.match(page.html, /<h1\b/i, `${path} should have a server-rendered heading`);
+  assert.match(page.html, /class="[^"]*menu-trigger/, `${path} should render a mobile menu trigger`);
 }
 
 const oldDonationRoute = await fetch(new URL("/donate", baseUrl), { redirect: "manual" });

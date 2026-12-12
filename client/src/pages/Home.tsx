@@ -1,4 +1,4 @@
-import { brandBanner, brandMark, campusPhoto, libraryPhoto } from "../lib/responsive-images";
+import { brandMark, campusPhoto, libraryPhoto } from "../lib/responsive-images";
 /* Learning Constellation: editorial humanism, beveled learning objects, and Cryptita Violet as the connective signal. */
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
@@ -10,18 +10,16 @@ import {
   ChevronRight,
   GraduationCap,
   HeartHandshake,
-  Menu,
   Network,
   Quote,
-  X,
 } from "lucide-react";
 import { ApproachCarousel } from "../components/ApproachCarousel";
 import { HeroMedia } from "../components/HeroMedia";
 import { BookVideo } from "../components/BookVideo";
 import { SiteFooter } from "../components/SiteFooter";
+import { SiteHeader } from "../components/SiteHeader";
 import { CommunityPartnersStrip } from "../components/sections/CommunityPartnersStrip";
 import { EducationalPartnersStrip } from "../components/sections/EducationalPartnersStrip";
-import { useScrolledHeader } from "../hooks/useScrolledHeader";
 
 const PUBLIC_CALENDAR_URL = "https://calendar.google.com/calendar/embed?src=6035e2225ec6cddc3f94deaf8167fdfaea780e2e9663460d5c18c73c5599e695%40group.calendar.google.com&ctz=Asia%2FManila";
 
@@ -101,43 +99,6 @@ function Reveal({ children, className = "", delay = 0 }: { children: React.React
   );
 }
 
-function SiteHeader() {
-  const [open, setOpen] = useState(false);
-  const isScrolled = useScrolledHeader();
-  const links = [
-    ["Mission", "#mission"],
-    ["Programs", "#programs"],
-    ["Books", "#learning"],
-    ["Approach", "#approach"],
-    ["Stories", "#events"],
-  ];
-  return (
-    <header className={`site-header site-header-home ${isScrolled ? "is-scrolled" : ""}`}>
-      <div className="container nav-inner">
-        <Link to="/" className="brand-lockup" aria-label="Cryptita Plays home">
-          <img {...brandBanner} alt="Cryptita Plays" className="brand-logo" />
-          <img {...brandMark} alt="" className="brand-mark" aria-hidden="true" />
-        </Link>
-        <nav className={`desktop-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
-          {links.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
-          ))}
-          <Link to="/contact" className="nav-donate" onClick={() => setOpen(false)}>
-            Contact us <ArrowUpRight />
-          </Link>
-        </nav>
-        <button className="menu-trigger" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>
-          {open ? <X /> : <Menu />}
-        </button>
-      </div>
-    </header>
-  );
-}
-
-function ArrowUpRight() {
-  return <ArrowRight aria-hidden="true" className="arrow-up-right" />;
-}
-
 function SectionHeading({ eyebrow, title, copy, light = false }: { eyebrow: string; title: string; copy?: string; light?: boolean }) {
   return (
     <div className={`section-heading ${light ? "section-heading-light" : ""}`}>
@@ -173,7 +134,7 @@ function Home() {
 
   return (
     <div className="site-shell">
-      <SiteHeader />
+      <SiteHeader variant="overlay" />
       <main>
         <section className="hero-section">
           <HeroMedia />
