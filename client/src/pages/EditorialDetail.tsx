@@ -3,9 +3,10 @@ import { EditorialArticle } from "../components/editorial/EditorialArticle";
 import { initiativeBySlug } from "../content/initiatives";
 import { stories } from "../content/stories";
 import { SiteFooter } from "../components/SiteFooter";
+import { SiteHeader } from "../components/SiteHeader";
 
 function MissingStory({ kind }: { kind: "initiative" | "story" }) {
-  return <div className="site-shell"><main className="editorial-missing container"><div className="chapter-label"><span className="chapter-dot" /> Page not found</div><h1>We couldn’t find that {kind}.</h1><p>It may have moved, or its address may be incomplete.</p><Link to={kind === "initiative" ? "/initiatives" : "/stories"} className="text-link">Back to {kind === "initiative" ? "initiatives" : "Field Notes & Events"}</Link></main><SiteFooter /></div>;
+  return <div className="site-shell"><SiteHeader /><main className="editorial-missing container"><div className="chapter-label"><span className="chapter-dot" /> Page not found</div><h1>We couldn’t find that {kind}.</h1><p>It may have moved, or its address may be incomplete.</p><Link to={kind === "initiative" ? "/initiatives" : "/stories"} className="text-link">Back to {kind === "initiative" ? "initiatives" : "Field Notes & Events"}</Link></main><SiteFooter /></div>;
 }
 
 export function InitiativeDetail() {

@@ -55,6 +55,9 @@ for (const path of ["/404", "/this-page-does-not-exist", "/initiatives/does-not-
   const page = await readRoute(path);
   assert.equal(page.status, 404, `${path} should return HTTP 404`);
   assert.match(page.html, /<meta\s+name="robots"\s+content="noindex"/i, `${path} should not be indexed`);
+  assert.match(page.html, /class="[^"]*site-header/, `${path} should include the site header`);
+  assert.match(page.html, /<footer[^>]*class="[^"]*site-footer/, `${path} should include the site footer`);
+  assert.match(page.html, /href="\/"/, `${path} should offer a route home`);
 }
 
 const heroImage = await fetch(new URL("/images/learning-event.jpg", baseUrl), { method: "HEAD" });
