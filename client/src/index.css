@@ -597,6 +597,7 @@ section[id] { scroll-margin-top: 100px; }
   .desktop-nav > a:not(.nav-donate) { opacity: 1; }
   .desktop-nav > a:not(.nav-donate)[aria-current="page"] { color: var(--violet); }
   .desktop-nav > a:not(.nav-donate)[aria-current="page"]::after { display: none; }
+  .site-header-home .desktop-nav.is-open a:focus-visible { outline-color: var(--violet-deep); }
   .nav-donate { justify-content: center; margin-top: 7px; }
 }
 
