@@ -53,8 +53,8 @@ const partners = publicPages[publicPaths.indexOf("/partners")];
 const initiativeArticle = await readRoute("/initiatives/builder-programs");
 
 assert.match(contact.html, /See all frequently asked questions/, "Contact should link to the full FAQ");
-assert.match(contact.html, /href="\/faq"/, "Contact FAQ link should point to /faq");
-assert.equal((contact.html.match(/connect-faq-item/g) || []).length, 3, "Contact should render 3 FAQ previews");
+assert.match(contact.html, /class="connect-faq-note"[\s\S]{0,300}?href="\/faq"[^>]*>See all frequently asked questions/, "Contact FAQ note should link to /faq");
+assert.equal((contact.html.match(/class="connect-faq-item"/g) || []).length, 3, "Contact should render 3 FAQ previews");
 for (const question of [
   "What is Cryptita Plays?",
   "Who are the programs for?",
