@@ -254,7 +254,7 @@ function Home() {
             <Reveal className="event-carousel" delay={100}>
               <div className="event-topline"><span>{activeEvent.date}</span><span>{String(eventIndex + 1).padStart(2, "0")} / {String(events.length).padStart(2, "0")}</span></div>
               <div className="event-card">
-                <div className="event-card-text"><span className="event-tag">{activeEvent.tag}</span><h3>{activeEvent.title}</h3><p>{activeEvent.copy}</p><Link to={activeEvent.href} className="event-read-time">Explore the program <ArrowRight /></Link></div>
+                <div className="event-card-text"><span className="event-tag">{activeEvent.tag}</span><h3 title={activeEvent.title}>{activeEvent.title}</h3><p>{activeEvent.copy}</p><Link to={activeEvent.href} className="event-read-time">Explore the program <ArrowRight /></Link></div>
                 <div className="event-visual"><div className="event-visual-word">FIELD<br /><em>notes</em></div><div className="event-visual-orbit" /><CalendarDays /></div>
               </div>
               <div className="event-controls"><div className="event-dots">{events.map((event, index) => <button key={event.title} onClick={() => setEvent(index)} className={index === eventIndex ? "active" : ""} aria-label={`View event ${index + 1}`} />)}</div><div className="event-arrows"><button onClick={() => setEvent(eventIndex - 1)} aria-label="Previous event"><ChevronLeft /></button><button onClick={() => setEvent(eventIndex + 1)} aria-label="Next event"><ChevronRight /></button></div></div>
