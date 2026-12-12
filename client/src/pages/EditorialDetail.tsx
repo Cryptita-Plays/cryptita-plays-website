@@ -13,12 +13,12 @@ export function InitiativeDetail() {
   const { slug = "" } = useParams();
   const item = initiativeBySlug[slug];
   if (!item) return <MissingStory kind="initiative" />;
-  return <EditorialArticle story={item} backHref="/initiatives" backLabel="All initiatives" />;
+  return <EditorialArticle story={item} backHref="/initiatives" backLabel="Back to all initiatives" />;
 }
 
 export function StoryDetail() {
   const { slug = "" } = useParams();
   const story = stories.find((item) => item.slug === slug);
   if (!story) return <MissingStory kind="story" />;
-  return <EditorialArticle story={story} backHref="/stories" backLabel="Field Notes & Events" listingHref="/stories" />;
+  return <EditorialArticle story={story} backHref="/stories" backLabel="Back to Field Notes & Events" listingHref="/stories" />;
 }

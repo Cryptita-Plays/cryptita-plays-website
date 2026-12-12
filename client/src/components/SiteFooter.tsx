@@ -14,8 +14,6 @@ const sitemapLinks = [
 
 const informationLinks = [
   { label: "FAQ", to: "/faq" },
-  { label: "Who We Are", to: "/who-we-are" },
-  { label: "Engage with us", to: "/engage" },
   { label: "Terms of Use", to: "/terms" },
   { label: "Privacy Policy", to: "/privacy" },
   { label: "Cookie Policy", to: "/cookies" },

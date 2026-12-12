@@ -7,3 +7,9 @@ export const faqItems = [
   ["How can I discuss supporting Cryptita Plays?", "Contact founder Arshelene Lingao to discuss donation arrangements and the programs you would like to support. Please wait for details shared through Cryptita Plays’ verified contact channels before sending funds."],
   ["How can my school or organization work with Cryptita Plays?", "Cryptita Plays collaborates with educational institutions, community leaders, foundations, and Web3 organizations. Visit Engage with us or email cryptitaplays@gmail.com to start a conversation."],
 ];
+
+export const contactFaqItems = [
+  faqItems[0], // What is Cryptita Plays?
+  faqItems[1], // Who are the programs for?
+  faqItems[6], // How can my school or organization work with Cryptita Plays?
+];

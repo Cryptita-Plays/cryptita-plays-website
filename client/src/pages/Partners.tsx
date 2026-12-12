@@ -11,8 +11,14 @@ const partnerGroups = [
 
 export default function Partners() {
   return <div className="site-shell"><SiteHeader /><main>
+    <section className="editorial-listing-intro section-padding">
+      <div className="container">
+        <div className="chapter-label"><span className="chapter-dot" /> Our partners</div>
+        <h1>Partners &amp; places reached</h1>
+        <p>Meet the community, education, and university partners helping Cryptita Plays bring learning to more people.</p>
+      </div>
+    </section>
     <section className="partner-directory section-padding" id="partner-directory" aria-label="Partner directory">
-      <h1 className="sr-only">Our partners</h1>
       {partnerGroups.map((group) => (
         <section className="container partner-group" key={group.id} aria-labelledby={group.id}>
           <h2 id={group.id}>{group.title}</h2>

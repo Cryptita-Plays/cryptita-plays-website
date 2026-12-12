@@ -47,6 +47,30 @@ for (const [index, page] of articlePages.entries()) {
   assert.match(page.html, /class="[^"]*menu-trigger/, `${path} should render a mobile menu trigger`);
 }
 
+const home = publicPages[publicPaths.indexOf("/")];
+const contact = publicPages[publicPaths.indexOf("/contact")];
+const partners = publicPages[publicPaths.indexOf("/partners")];
+const initiativeArticle = await readRoute("/initiatives/builder-programs");
+
+assert.match(contact.html, /See all frequently asked questions/, "Contact should link to the full FAQ");
+assert.match(contact.html, /href="\/faq"/, "Contact FAQ link should point to /faq");
+assert.equal((contact.html.match(/connect-faq-item/g) || []).length, 3, "Contact should render 3 FAQ previews");
+for (const question of [
+  "What is Cryptita Plays?",
+  "Who are the programs for?",
+  "How can my school or organization work with Cryptita Plays?",
+]) {
+  assert.ok(contact.html.includes(question), `Contact FAQ preview should include: ${question}`);
+}
+
+const footer = home.html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+for (const href of ["/who-we-are", "/engage"]) {
+  assert.equal((footer.match(new RegExp(`href="${href}"`, "g")) || []).length, 1, `Footer should link to ${href} once`);
+}
+
+assert.match(partners.html, /<h1[^>]*>Partners &amp; places reached<\/h1>/, "Partners needs a visible page heading");
+assert.match(initiativeArticle.html, /Back to all initiatives/, "Initiative detail should name its back destination");
+
 const oldDonationRoute = await fetch(new URL("/donate", baseUrl), { redirect: "manual" });
 assert.equal(oldDonationRoute.status, 301, "The former donation URL should redirect");
 assert.equal(oldDonationRoute.headers.get("location"), "/contact");

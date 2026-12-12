@@ -1,4 +1,4 @@
-import { faqItems } from "../lib/faq";
+import { contactFaqItems } from "../lib/faq";
 import "./Contact.css"; // Page-specific presentation.
 import { Link } from "react-router";
 import { ArrowDown, ArrowRight, AtSign, BookOpen, ChevronDown, Facebook, HeartHandshake, Users, Instagram, Linkedin, MessageCircle, Phone, Send } from "lucide-react";
@@ -52,7 +52,10 @@ export default function Contact() {
         <section className="connect-faq" id="faq" aria-labelledby="faq-title">
           <div className="container connect-faq-grid">
             <div className="connect-faq-intro"><div className="chapter-label"><span className="chapter-dot" /> A little clarity</div><h2 id="faq-title">Questions,<br /><em>answered.</em></h2><p>Get to know our work, who it’s for, and how you can be part of it.</p><Link to="/initiatives">Explore our initiatives <ArrowRight aria-hidden="true" /></Link></div>
-            <div className="connect-faq-list">{faqItems.map(([question, answer], index) => <details key={question} className="connect-faq-item"><summary><span className="connect-faq-number">0{index + 1}</span><span>{question}</span><ChevronDown aria-hidden="true" /></summary><p>{answer}</p></details>)}<p className="connect-faq-note">Still have a question? <a href="mailto:cryptitaplays@gmail.com">We’re an email away.</a></p></div>
+            <div className="connect-faq-list">{contactFaqItems.map(([question, answer], index) => <details key={question} className="connect-faq-item"><summary><span className="connect-faq-number">0{index + 1}</span><span>{question}</span><ChevronDown aria-hidden="true" /></summary><p>{answer}</p></details>)}<p className="connect-faq-note">
+              Still have a question? <a href="mailto:cryptitaplays@gmail.com">We’re an email away.</a>{" "}
+              <Link to="/faq">See all frequently asked questions <ArrowRight aria-hidden="true" style={{ display: "inline", width: 16, height: 16, verticalAlign: "middle", marginLeft: 5 }} /></Link>
+            </p></div>
           </div>
         </section>
         <section className="connect-follow" aria-labelledby="follow-title"><div className="container connect-follow-inner"><div><div className="chapter-label"><span className="chapter-dot" /> Keep in touch</div><h2 id="follow-title">Follow the work as it grows.</h2><p>Find community stories, learning, and updates from Cryptita Plays.</p></div><div className="connect-socials">{channels.map(({ label, href, icon: Icon }) => <a key={label} href={href} target="_blank" rel="noopener noreferrer"><Icon aria-hidden="true" /><span>{label}</span><ArrowRight aria-hidden="true" /></a>)}</div></div></section>
