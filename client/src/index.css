@@ -329,8 +329,7 @@ section[id] { scroll-margin-top: 100px; }
 .initiative-card { display: grid; grid-template-columns: minmax(190px, 30%) minmax(0, 1fr); height: 226px; min-height: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; color: var(--ink); background: var(--paper); transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out), border-color .25s var(--ease-out); }
 .initiative-card:hover { transform: translateY(-3px); border-color: rgba(151,28,230,.35); box-shadow: 0 20px 40px rgba(23,19,29,.09); }
 .initiative-card-image { position: relative; min-height: 0; overflow: hidden; background: var(--lilac); }
-.initiative-card-image img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; object-fit: cover; transition: transform .5s var(--ease-out); }
-.initiative-card:hover .initiative-card-image img { transform: scale(1.035); }
+.initiative-card-image img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .initiative-card-content { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: 24px 30px; }
 .initiative-card-top { display: flex; align-items: center; justify-content: space-between; width: 100%; color: var(--violet); font-size: 11px; font-weight: 700; }
 .initiative-card-top svg { width: 18px; height: 18px; transition: transform .2s var(--ease-out); }
