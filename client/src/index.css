@@ -84,6 +84,7 @@
   --line: rgba(23, 19, 29, 0.13);
   --line-light: rgba(248, 245, 240, 0.2);
   --radius: 1rem;
+  --header-height: 92px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -162,11 +163,11 @@ section[id] { scroll-margin-top: 100px; }
 
 /* Header */
 .site-header { position: sticky; z-index: 50; top: 0; left: 0; width: 100%; color: var(--paper); background: transparent; transition: color .22s ease, background-color .22s ease, backdrop-filter .22s ease; }
-.site-header-home { margin-bottom: -92px; }
+.site-header-home { margin-bottom: calc(var(--header-height) * -1); }
 .site-header.is-scrolled { color: var(--paper); background: rgba(0, 0, 0, .24); border-bottom: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .site-header-solid { position: sticky; color: var(--ink); background: var(--paper); border-bottom: 1px solid var(--line); }
 .site-header-solid.is-scrolled { color: var(--ink); background: var(--paper); border-bottom-color: var(--line); backdrop-filter: none; -webkit-backdrop-filter: none; }
-.nav-inner { height: 92px; display: flex; align-items: center; justify-content: space-between; }
+.nav-inner { height: var(--header-height); display: flex; align-items: center; justify-content: space-between; }
 .brand-lockup { display: inline-flex; align-items: center; width: 186px; height: 58px; position: relative; }
 .brand-logo { width: 186px; height: auto; object-fit: contain; }
 .desktop-nav { display: flex; align-items: center; gap: 30px; font-size: 12px; font-weight: 600; letter-spacing: .03em; }
@@ -609,7 +610,7 @@ section[id] { scroll-margin-top: 100px; }
   .container { padding-left: 20px; padding-right: 20px; }.section-padding { padding: 82px 0; }
   .partner-strip { padding: 46px 0 54px; }
   .partner-strip__heading { margin-bottom: 28px; }
-  .site-header-home { margin-bottom: -76px; }.nav-inner { height: 76px; }.brand-lockup { width: 150px; height: 48px; }.brand-logo { width: 150px; }
+  :root { --header-height: 76px; }.site-header-home { margin-bottom: calc(var(--header-height) * -1); }.nav-inner { height: var(--header-height); }.brand-lockup { width: 150px; height: 48px; }.brand-logo { width: 150px; }
   .hero-section { min-height: 100svh; padding: 90px 0 52px; }.hero-content { display: block; padding-top: 28px; }.hero-copy { max-width: 100%; padding: 36px 0 0; }.hero-copy h1 { max-width: 700px; font-size: clamp(46px, 12vw, 78px); }.hero-actions { margin-top: 30px; }
   .section-heading h2, .allocation-heading h2, .faq-heading h2 { font-size: clamp(39px, 12vw, 60px); }.section-heading p { font-size: 15px; }
   .mission-layout { display: block; }.mission-side-note { display: none; }.mission-main { padding-right: 0; }.mission-detail-grid { display: block; margin-top: 30px; }.mission-detail-grid p + p { margin-top: 18px; }.mission-quote { margin-top: 42px; }
@@ -692,9 +693,12 @@ section[id] { scroll-margin-top: 100px; }
 .editorial-card-content > p { display: -webkit-box; min-height: 4.8em; overflow: hidden; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .editorial-card-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; font-size: 11px; font-weight: 700; }
 .editorial-card-cta svg { width: 15px; color: var(--violet); }
-.editorial-missing { min-height: 65vh; padding-top: 120px; padding-bottom: 90px; }
-.editorial-missing p { color: var(--muted); }
+.editorial-missing { min-height: calc(100svh - var(--header-height)); display: grid; align-content: center; padding-block: 80px; }
+.editorial-missing h1 { margin: 22px 0 26px; }
+.editorial-missing p { max-width: 560px; margin: 0 0 34px; color: var(--muted); }
+.editorial-missing-actions { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
 @media (max-width: 900px) { .editorial-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .editorial-missing { padding-block: 64px; } .editorial-missing-actions { gap: 16px; } }
 @media (max-width: 600px) {
   .editorial-heading { padding-top: 38px; }
   .editorial-heading .back-link { margin-bottom: 34px; }
