@@ -91,9 +91,9 @@ const events = programs.map((program) => ({
   href: `/initiatives/${program.slug}`,
 }));
 
-function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
+function Reveal({ children, className = "", delay = 0, style, ...rest }: { children: React.ReactNode; className?: string; delay?: number } & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={`reveal ${className}`} style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}>
+    <div {...rest} className={`reveal ${className}`} style={{ ...style, "--reveal-delay": `${delay}ms` } as React.CSSProperties}>
       {children}
     </div>
   );
@@ -111,6 +111,7 @@ function SectionHeading({ eyebrow, title, copy, light = false }: { eyebrow: stri
 
 function Home() {
   const [eventIndex, setEventIndex] = useState(0);
+  const [activeImpact, setActiveImpact] = useState(0);
 
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -231,10 +232,10 @@ function Home() {
         <section className="impact-section section-padding" id="impact">
           <div className="container">
             <Reveal><SectionHeading eyebrow="The impact we aim for" title="Small, tangible shifts can change a community’s horizon." copy="We measure the work in access, confidence, continuity, and the people who feel more ready for what comes next." /></Reveal>
-            <div className="impact-grid">
-              <Reveal className="impact-card impact-feature" delay={60}><span className="impact-number">01</span><h3>Learning stays open</h3><p>Mini libraries create a safe place to return to—even when the signal drops.</p><div className="impact-doodle"><BookOpen /></div></Reveal>
-              <Reveal className="impact-card" delay={120}><span className="impact-number">02</span><h3>Complex becomes clear</h3><p>Beginner-friendly materials turn unfamiliar ideas into approachable questions.</p><Network className="impact-icon" /></Reveal>
-              <Reveal className="impact-card" delay={180}><span className="impact-number">03</span><h3>Support compounds</h3><p>ACIS helps selected learners stay equipped, engaged, and encouraged.</p><HeartHandshake className="impact-icon" /></Reveal>
+            <div className="impact-grid" onMouseLeave={() => setActiveImpact(0)}>
+              <Reveal className={`impact-card impact-feature${activeImpact === 0 ? " is-active" : ""}`} delay={60} onMouseEnter={() => setActiveImpact(0)}><span className="impact-number">01</span><h3>Learning stays open</h3><p>Mini libraries create a safe place to return to—even when the signal drops.</p><div className="impact-doodle"><BookOpen /></div></Reveal>
+              <Reveal className={`impact-card${activeImpact === 1 ? " is-active" : ""}`} delay={120} onMouseEnter={() => setActiveImpact(1)}><span className="impact-number">02</span><h3>Complex becomes clear</h3><p>Beginner-friendly materials turn unfamiliar ideas into approachable questions.</p><Network className="impact-icon" /></Reveal>
+              <Reveal className={`impact-card${activeImpact === 2 ? " is-active" : ""}`} delay={180} onMouseEnter={() => setActiveImpact(2)}><span className="impact-number">03</span><h3>Support compounds</h3><p>ACIS helps selected learners stay equipped, engaged, and encouraged.</p><HeartHandshake className="impact-icon" /></Reveal>
             </div>
           </div>
         </section>
