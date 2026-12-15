@@ -164,9 +164,9 @@ section[id] { scroll-margin-top: 100px; }
 /* Header */
 .site-header { position: sticky; z-index: 50; top: 0; left: 0; width: 100%; color: var(--paper); background: transparent; transition: color .22s ease, background-color .22s ease, backdrop-filter .22s ease; }
 .site-header-home { margin-bottom: calc(var(--header-height) * -1); }
-.site-header.is-scrolled { color: var(--paper); background: rgba(0, 0, 0, .24); border-bottom: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.site-header.is-scrolled { color: var(--paper); background: rgba(0, 0, 0, .24); border-bottom: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(8px); }
 .site-header-solid { position: sticky; color: var(--ink); background: var(--paper); border-bottom: 1px solid var(--line); }
-.site-header-solid.is-scrolled { color: var(--ink); background: var(--paper); border-bottom-color: var(--line); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.site-header-solid.is-scrolled { color: var(--ink); background: var(--paper); border-bottom-color: var(--line); backdrop-filter: none; }
 .nav-inner { height: var(--header-height); display: flex; align-items: center; justify-content: space-between; }
 .brand-lockup { display: inline-flex; align-items: center; width: 186px; height: 58px; position: relative; }
 .brand-logo { width: 186px; height: auto; object-fit: contain; }
