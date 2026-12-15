@@ -773,18 +773,28 @@ section[id] { scroll-margin-top: 100px; }
 /* Photo-led approach carousel and compact availability calendar. */
 .approach-carousel { position: relative; isolation: isolate; overflow: hidden; color: var(--paper); background: var(--ink); }
 .approach-background, .approach-vignette { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.approach-background { object-fit: cover; }
+.approach-background { object-fit: cover; animation: hero-photo-fade .6s ease both; }
 .approach-vignette { background: radial-gradient(ellipse at 65% 40%, transparent, rgba(0,0,0,.7)), linear-gradient(90deg, rgba(0,0,0,.85), rgba(0,0,0,.35)), linear-gradient(0deg, rgba(0,0,0,.8), transparent 70%); }
 .approach-carousel-inner { padding-top: 90px; padding-bottom: 34px; }
 .approach-carousel h2 { max-width: 850px; margin: 26px 0 40px; font-size: clamp(36px, 5vw, 68px); line-height: 1.08; letter-spacing: -.055em; }
-.approach-slide { min-height: 140px; max-width: 550px; }
+.approach-slide { min-height: 140px; max-width: 550px; animation: approach-slide-in .42s var(--ease-out) both; }
+@keyframes approach-slide-in { from { opacity: 0; transform: translateX(var(--slide-x, 28px)); } to { opacity: 1; transform: none; } }
 .approach-slide h3 { margin: 0 0 12px; font-size: clamp(23px, 3vw, 34px); letter-spacing: -.03em; }
 .approach-slide p { color: rgba(255,255,255,.8); margin: 0; font-size: 16px; }
 .approach-controls { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; margin-top: 44px; }
-.approach-controls button { display: flex; gap: 14px; align-items: baseline; text-align: left; border-top: 2px solid rgba(255,255,255,.3); padding: 20px 0; color: rgba(255,255,255,.65); background: transparent; }
-.approach-controls button[aria-pressed="true"] { border-color: #ca8aff; color: white; }
+.approach-controls button { position: relative; display: flex; gap: 14px; align-items: baseline; text-align: left; border-top: 2px solid rgba(255,255,255,.22); padding: 20px 0; color: rgba(255,255,255,.65); background: transparent; }
+.approach-controls button[aria-pressed="true"] { color: white; }
+.approach-progress { position: absolute; top: -2px; left: 0; height: 2px; background: #ca8aff; }
+.is-manual .approach-controls button[aria-pressed="true"] { border-top-color: #ca8aff; }
+.approach-nav { position: absolute; top: 50%; left: 8px; right: 8px; transform: translateY(-50%); display: flex; justify-content: space-between; pointer-events: none; z-index: 3; }
+.approach-nav button { pointer-events: auto; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,.34); border-radius: 50%; background: rgba(23,19,29,.55); color: rgba(255,255,255,.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.approach-nav button:hover { color: white; border-color: rgba(255,255,255,.65); background: rgba(23,19,29,.7); }
+.approach-nav button svg { width: 18px; height: 18px; }
+@media (max-width: 1279px) { .approach-nav { position: static; transform: none; width: 100%; max-width: 1240px; margin: 18px auto 0; justify-content: flex-end; gap: 10px; padding: 0 32px; pointer-events: auto; } }
+@media (max-width: 980px) { .approach-nav { padding: 0 24px; } }
+@media (max-width: 720px) { .approach-nav { padding: 0 20px; } }
 .approach-controls strong { font-size: 17px; }
-.approach-controls span { font-size: 12px; }
+.approach-controls button > span:not(.approach-progress) { font-size: 12px; }
 .partner-strip-link { display: block; }
 .partner-strip-link:hover .partner-strip__heading { color: var(--violet); }
 .partner-strip-link:focus-visible { outline-offset: -5px; }
@@ -807,7 +817,7 @@ section[id] { scroll-margin-top: 100px; }
  .approach-slide { min-height: 170px; }
  .approach-controls { gap: 12px; margin-top: 24px; }
  .approach-controls button { flex-direction: column; gap: 8px; }
- .approach-controls span { font-size: 10px; line-height: 1.5; }
+ .approach-controls button > span:not(.approach-progress) { font-size: 10px; line-height: 1.5; }
  .calendar-inner { padding-top: 52px; padding-bottom: 52px; }
  .calendar-embed { height: 420px; }
  .calendar-embed-wrap { padding: 8px; border-radius: 20px; }
