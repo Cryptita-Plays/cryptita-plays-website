@@ -5,7 +5,8 @@
   "license": "MIT",
   "scripts": {
     "dev": "react-router dev --host 0.0.0.0",
-    "build": "react-router build",
+    "build": "npm run seo:generate && react-router build",
+    "seo:generate": "node scripts/generate-seo-files.mjs",
     "build:cloudflare": "node scripts/cloudflare-build.mjs",
     "cf:types": "wrangler types",
     "deploy:staging": "npm run build:cloudflare && wrangler deploy --env staging",
@@ -13,6 +14,7 @@
     "start": "node scripts/start-server.mjs",
     "preview": "node scripts/start-server.mjs",
     "check": "react-router typegen && tsc --noEmit",
+    "test:seo": "tsx --test scripts/seo-crawl.test.mjs && vitest run client/src/lib/seo.test.ts",
     "format": "prettier --write ."
   },
   "dependencies": {

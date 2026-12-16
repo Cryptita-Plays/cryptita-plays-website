@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import type { EditorialStory } from "../../content/editorial-types";
 import { SiteFooter } from "../SiteFooter";
+import { SiteHeader } from "../SiteHeader";
 
 type Props = { story: EditorialStory; backHref: string; backLabel: string; listingHref?: string };
 
@@ -12,10 +13,7 @@ export function EditorialArticle({ story, backHref, backLabel, listingHref }: Pr
     : null;
 
   return <div className="site-shell editorial-shell">
-    <header className="site-header site-header-solid"><div className="container nav-inner">
-      <Link to="/" className="brand-lockup" aria-label="Cryptita Plays home"><img src="/brand/cryptita-plays-banner.png" alt="Cryptita Plays" className="brand-logo" /></Link>
-      <nav className="desktop-nav" aria-label="Main navigation"><Link to="/initiatives">Initiatives</Link><Link to="/stories">Field Notes &amp; Events</Link><Link to="/contact" className="nav-donate">Contact us <ArrowRight /></Link></nav>
-    </div></header>
+    <SiteHeader />
     <main className="editorial-main">
       <article>
         <div className="editorial-heading container">
