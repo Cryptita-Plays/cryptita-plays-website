@@ -50,6 +50,7 @@ for (const [index, page] of articlePages.entries()) {
 const home = publicPages[publicPaths.indexOf("/")];
 const contact = publicPages[publicPaths.indexOf("/contact")];
 const partners = publicPages[publicPaths.indexOf("/partners")];
+const stories = publicPages[publicPaths.indexOf("/stories")];
 const initiativeArticle = await readRoute("/initiatives/builder-programs");
 
 assert.match(contact.html, /See all frequently asked questions/, "Contact should link to the full FAQ");
@@ -68,7 +69,10 @@ for (const href of ["/who-we-are", "/engage"]) {
   assert.equal((footer.match(new RegExp(`href="${href}"`, "g")) || []).length, 1, `Footer should link to ${href} once`);
 }
 
-assert.match(partners.html, /<h1[^>]*>Partners &amp; places reached<\/h1>/, "Partners needs a visible page heading");
+assert.match(partners.html, /<h1[^>]*>Partners<\/h1>/, "Partners needs a visible page heading");
+assert.ok(!partners.html.includes("places-section"), "Partners should not render the Places Reached photo journal");
+assert.ok(stories.html.includes("places-section"), "Stories should render the Places Reached photo journal");
+assert.ok(stories.html.includes('href="/initiatives/web3-on-campus"'), "Stories place cards should link to their initiatives");
 assert.match(initiativeArticle.html, /Back to all initiatives/, "Initiative detail should name its back destination");
 
 const oldDonationRoute = await fetch(new URL("/donate", baseUrl), { redirect: "manual" });
