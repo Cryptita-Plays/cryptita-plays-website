@@ -71,7 +71,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container footer-bottom">
-        Copyright © 2018–{new Date().getFullYear()} Cryptita Plays. All rights reserved.
+        Copyright © 2021–{new Date().getFullYear()} Cryptita Plays. All rights reserved.
       </div>
     </footer>
   );
