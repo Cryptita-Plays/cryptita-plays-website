@@ -6,7 +6,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 
 function MissingStory({ kind }: { kind: "initiative" | "story" }) {
-  return <div className="site-shell"><SiteHeader /><main className="editorial-missing container"><div className="chapter-label"><span className="chapter-dot" /> Page not found</div><h1>We couldn’t find that {kind}.</h1><p>It may have moved, or its address may be incomplete.</p><Link to={kind === "initiative" ? "/initiatives" : "/stories"} className="text-link">Back to {kind === "initiative" ? "initiatives" : "Field Notes & Events"}</Link></main><SiteFooter /></div>;
+  return <div className="site-shell"><SiteHeader /><main className="editorial-missing container"><div className="chapter-label"><span className="chapter-dot" /> Page not found</div><h1>We couldn’t find that {kind}.</h1><p>It may have moved, or its address may be incomplete.</p><Link to={kind === "initiative" ? "/initiatives" : "/stories"} className="text-link">Back to {kind === "initiative" ? "initiatives" : "Stories"}</Link></main><SiteFooter /></div>;
 }
 
 export function InitiativeDetail() {
@@ -20,5 +20,5 @@ export function StoryDetail() {
   const { slug = "" } = useParams();
   const story = stories.find((item) => item.slug === slug);
   if (!story) return <MissingStory kind="story" />;
-  return <EditorialArticle story={story} backHref="/stories" backLabel="Back to Field Notes & Events" listingHref="/stories" />;
+  return <EditorialArticle story={story} backHref="/stories" backLabel="Back to Stories" listingHref="/stories" />;
 }

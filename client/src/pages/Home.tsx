@@ -251,12 +251,12 @@ function Home() {
 
         <section className="events-section section-padding" id="events">
           <div className="container events-layout">
-            <Reveal className="events-heading"><SectionHeading eyebrow="Field notes & events" title="Follow the work as it moves." copy="Explore the programs behind our community work. Follow our main Facebook channel for updates while we prepare more field notes." /><div className="events-heading-actions"><Link to="/stories" className="button button-dark">All stories <ArrowRight /></Link><a href="https://www.facebook.com/cryptitaplays" target="_blank" rel="noopener noreferrer" className="text-link">Follow on Facebook <ArrowRight /></a></div></Reveal>
+            <Reveal className="events-heading"><SectionHeading eyebrow="Stories" title="Follow the work as it moves." copy="Explore the programs behind our community work. Follow our main Facebook channel for updates while we prepare more stories." /><div className="events-heading-actions"><Link to="/stories" className="button button-dark">All stories <ArrowRight /></Link><a href="https://www.facebook.com/cryptitaplays" target="_blank" rel="noopener noreferrer" className="text-link">Follow on Facebook <ArrowRight /></a></div></Reveal>
             <Reveal className="event-carousel" delay={100}>
               <div className="event-topline"><span>{activeEvent.date}</span><span>{String(eventIndex + 1).padStart(2, "0")} / {String(events.length).padStart(2, "0")}</span></div>
               <div className="event-card">
                 <div className="event-card-text"><span className="event-tag">{activeEvent.tag}</span><h3 title={activeEvent.title}>{activeEvent.title}</h3><p>{activeEvent.copy}</p><Link to={activeEvent.href} className="event-read-time">Explore the program <ArrowRight /></Link></div>
-                <div className="event-visual"><div className="event-visual-word">FIELD<br /><em>notes</em></div><div className="event-visual-orbit" /><CalendarDays /></div>
+                <div className="event-visual"><div className="event-visual-word">OUR<br /><em>stories</em></div><div className="event-visual-orbit" /><CalendarDays /></div>
               </div>
               <div className="event-controls"><div className="event-dots">{events.map((event, index) => <button key={event.title} onClick={() => setEvent(index)} className={index === eventIndex ? "active" : ""} aria-label={`View event ${index + 1}`} />)}</div><div className="event-arrows"><button onClick={() => setEvent(eventIndex - 1)} aria-label="Previous event"><ChevronLeft /></button><button onClick={() => setEvent(eventIndex + 1)} aria-label="Next event"><ChevronRight /></button></div></div>
             </Reveal>

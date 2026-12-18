@@ -33,7 +33,7 @@ for (const [index, page] of publicPages.entries()) {
     // entry, so there is no link that can truthfully mark itself as the current page.
     assert.match(page.html, /<a [^>]*aria-current="page"/, `${path} should mark the current page`);
   }
-  for (const label of ["Home", "Who we are", "Initiatives", "Field notes &amp; events", "Partners"]) {
+  for (const label of ["Home", "Who we are", "Initiatives", "Stories", "Partners"]) {
     assert.ok(page.html.includes(`>${label}<`), `${path} should include nav label ${label}`);
   }
 }
